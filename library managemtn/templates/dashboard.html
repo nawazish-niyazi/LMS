@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard - LMS{% endblock %}
+
+{% block content %}
+<!-- Content is dynamically loaded via main.js loadDashboard() -->
+<div id="dashboard-loader" style="text-align: center; padding: 100px;">
+    <i class="fa-solid fa-spinner fa-spin" style="font-size: 3rem; color: var(--primary);"></i>
+    <p style="margin-top: 20px; color: var(--text-muted);">Initializing Interface...</p>
+</div>
+{% endblock %}

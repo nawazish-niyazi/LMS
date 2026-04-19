@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}LMS - Library Management System{% endblock %}</title>
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="/static/img/favicon.ico">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- SweetAlert2 for nice alerts -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body class="fade-in">
+    {% if session.get('user') %}
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+        <div class="brand">
+            <i class="fa-solid fa-book-open-reader"></i>
+            <span style="margin-left: 10px;">LMS CORE</span>
+        </div>
+        <ul class="nav-links">
+            <li><a href="/" id="nav-dashboard"><i class="fa-solid fa-house"></i> Dashboard</a></li>
+            <li><a href="#" id="nav-books" onclick="loadBooksPage()"><i class="fa-solid fa-book"></i> Books Inventory</a></li>
+            <li><a href="#" id="nav-members" onclick="loadMembersPage()"><i class="fa-solid fa-users"></i> Members</a></li>
+            <li><a href="#" id="nav-issues" onclick="loadIssuesPage()"><i class="fa-solid fa-handshake-angle"></i> Issue / Return</a></li>
+            <li><a href="#" id="nav-reports" onclick="loadReportsPage()"><i class="fa-solid fa-chart-pie"></i> Reports</a></li>
+        </ul>
+        <div class="logout">
+            <a href="/logout" class="btn btn-danger" style="width: 100%; justify-content: center;">
+                <i class="fa-solid fa-right-from-bracket"></i> Logout
+            </a>
+        </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="main-content" id="app-container">
+        <header>
+            <h1 id="page-title">Dashboard Overview</h1>
+            <div class="user-profile">
+                <span style="font-weight: 600; color: var(--text-muted);">Welcome, {{ session['user']['username'] }}</span>
+                <div style="width: 40px; height: 40px; border-radius: 50%; background: var(--border); display: flex; align-items: center; justify-content: center;">
+                    <i class="fa-solid fa-user"></i>
+                </div>
+            </div>
+        </header>
+        
+        <div id="dynamic-content">
+            {% block content %}{% endblock %}
+        </div>
+    </main>
+    {% else %}
+        {% block login_content %}{% endblock %}
+    {% endif %}
+
+    <!-- Modals -->
+    <div id="modal-container"></div>
+
+    <!-- Custom JS -->
+    <script src="/static/js/main.js"></script>
+</body>
+</html>

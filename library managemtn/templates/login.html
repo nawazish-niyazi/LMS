@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+
+{% block title %}Login - Library Management System{% endblock %}
+
+{% block login_content %}
+<div class="login-container">
+    <div class="login-card">
+        <i class="fa-solid fa-book-open-reader" style="font-size: 3rem; color: var(--primary); display: block; text-align: center; margin-bottom: 1.5rem;"></i>
+        <h2>Welcome Back</h2>
+        <p>Please enter your credentials to access the library dashboard.</p>
+        
+        <form id="login-form">
+            <label for="username">Username</label>
+            <div style="position: relative;">
+                <i class="fa-solid fa-user" style="position: absolute; left: 15px; top: 18px; color: var(--text-muted);"></i>
+                <input type="text" id="username" placeholder="Enter your username" required style="padding-left: 45px;">
+            </div>
+            
+            <label for="password">Password</label>
+            <div style="position: relative;">
+                <i class="fa-solid fa-lock" style="position: absolute; left: 15px; top: 18px; color: var(--text-muted);"></i>
+                <input type="password" id="password" placeholder="Enter your password" required style="padding-left: 45px;">
+            </div>
+            
+            <button type="submit" class="btn btn-primary" style="justify-content: center;">
+                Login to Dashboard <i class="fa-solid fa-arrow-right"></i>
+            </button>
+        </form>
+    </div>
+</div>
+
+<script>
+document.getElementById('login-form').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const username = document.getElementById('username').value;
+    const password = document.getElementById('password').value;
+    
+    const res = await fetch('/login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ username, password })
+    });
+    
+    if (res.ok) {
+        window.location.href = '/';
+    } else {
+        Swal.fire({
+            icon: 'error',
+            title: 'Oops...',
+            text: 'Invalid username or password!',
+            confirmButtonColor: '#1A237E'
+        });
+    }
+});
+</script>
+{% endblock %}
